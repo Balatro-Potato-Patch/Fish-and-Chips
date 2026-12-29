@@ -270,7 +270,7 @@ FishAndChips.Fish{ --Stewfish
   end,
 
   calculate = function (self, card, context)
-    if context.fac_fish_caught then
+    if context.fac_fish_caught and not context.blueprint then
       if FishAndChips.get_environment().key == 'soup' then
         SMODS.scale_card (card, {
               ref_value = "mult",
@@ -280,7 +280,7 @@ FishAndChips.Fish{ --Stewfish
         return{
           message = localize{type = 'variable', key = 'a_mult', vars = {card.ability.extra.mult}}
         }
-      elseif card.ability.extra.mult > 0 and not context.retrigger_joker then
+      elseif card.ability.extra.mult > 0 and not context.retrigger_joker and not context.blueprint then
         SMODS.reset_card (card, {
             ref_value = "mult",
             reset_value = 0,
